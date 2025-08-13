@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@keyframes slideDiamond {
+  0% { left: 0%; }
+  50% { left: 100%; }
+  100% { left: 0%; }
+}
+
+.animate-slideDiamond {
+  animation: slideDiamond 4s infinite linear;
+}
+
+@keyframes move-square {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-move-square {
+  animation: move-square 2s linear infinite;
+}
