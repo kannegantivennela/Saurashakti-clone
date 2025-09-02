@@ -5,6 +5,17 @@ import callUs from '../../assets/images/callus.jpg';
 import mailUs from '../../assets/images/mailusat.jpg';
 
 const ContactContent = () => {
+  // ADDED: form state
+  const [form, setForm] = useState({
+    name: '',
+    company: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: ''
+  });
+
+  // EXISTING: UI state/animation
   const [bgImage, setBgImage] = useState(visitOffice);
   const [diamondPos, setDiamondPos] = useState(0);
 
@@ -31,7 +42,6 @@ const ContactContent = () => {
       }
 
       setDiamondPos(Number(diamondPosRef.current.toFixed(2)));
-
       rafRef.current = requestAnimationFrame(step);
     };
 
@@ -45,23 +55,48 @@ const ContactContent = () => {
     setBgImage(image);
   };
 
+  // ADDED: change handler
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  // ADDED: submit handler (posts to your existing backend)
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ formType: 'Contact', ...form })
+      });
+      if (res.ok) {
+        alert('Message sent!');
+        setForm({ name: '', company: '', email: '', phone: '', service: '', message: '' });
+      } else {
+        const data = await res.json().catch(() => ({}));
+        alert(data?.error || 'Failed to send message');
+      }
+    } catch {
+      alert('Error sending message');
+    }
+  };
+
   return (
     <div className="w-full bg-gradient-to-br from-white to-[#e6f4e9] py-12 px-4">
       <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-10 items-stretch">
         {/* Left Card */}
         <div className="w-full lg:w-[45%] bg-white rounded-xl overflow-hidden shadow-md flex relative min-h-full">
-          {/* Mobile Image  */}
+          {/* Mobile Image */}
           <div
             className="w-full h-48 bg-cover bg-center transition-all duration-300 lg:hidden"
             style={{ backgroundImage: `url(${bgImage})` }}
           />
-
           {/* Desktop Image Section */}
           <div
             className="hidden lg:block w-1/2 h-full bg-cover bg-center transition-all duration-300"
             style={{ backgroundImage: `url(${bgImage})` }}
           />
-
           {/* Icons */}
           <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex flex-col justify-center gap-12 z-10">
             <div
@@ -89,7 +124,6 @@ const ContactContent = () => {
               <FaEnvelope size={20} color="white" />
             </div>
           </div>
-
           {/* Info Section */}
           <div className="w-1/2 bg-[#001f3f] text-white p-8 flex flex-col gap-8 text-sm justify-center">
             <div>
@@ -121,7 +155,7 @@ const ContactContent = () => {
                   left: `${diamondPos}%`,
                   transform: 'translate(-50%, -50%) rotate(45deg)',
                   top: '50%',
-                  pointerEvents: 'none',
+                  pointerEvents: 'none'
                 }}
               ></div>
             </div>
@@ -134,20 +168,27 @@ const ContactContent = () => {
           </h2>
 
           {/* Form */}
-          <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <form className="grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={handleSubmit}>
             <div className="flex flex-col">
               <label className="text-sm font-semibold mb-1">Name</label>
               <input
                 type="text"
+                name="name"
                 placeholder="Your Name"
+                value={form.name}
+                onChange={handleChange}
                 className="border border-gray-300 p-3 rounded-md focus:outline-none"
+                required
               />
             </div>
             <div className="flex flex-col">
               <label className="text-sm font-semibold mb-1">Company Name</label>
               <input
                 type="text"
+                name="company"
                 placeholder="Your company Name"
+                value={form.company}
+                onChange={handleChange}
                 className="border border-gray-300 p-3 rounded-md focus:outline-none"
               />
             </div>
@@ -155,22 +196,34 @@ const ContactContent = () => {
               <label className="text-sm font-semibold mb-1">E-mail Address</label>
               <input
                 type="email"
+                name="email"
                 placeholder="sample@gmail.com"
+                value={form.email}
+                onChange={handleChange}
                 className="border border-gray-300 p-3 rounded-md focus:outline-none"
+                required
               />
             </div>
             <div className="flex flex-col">
               <label className="text-sm font-semibold mb-1">Phone No</label>
               <input
                 type="text"
+                name="phone"
                 placeholder="Phone no"
+                value={form.phone}
+                onChange={handleChange}
                 className="border border-gray-300 p-3 rounded-md focus:outline-none"
               />
             </div>
             <div className="flex flex-col md:col-span-2">
               <label className="text-sm font-semibold mb-1">Service Name</label>
-              <select className="border border-gray-300 p-3 rounded-md focus:outline-none">
-                <option>Choose Service</option>
+              <select
+                name="service"
+                value={form.service}
+                onChange={handleChange}
+                className="border border-gray-300 p-3 rounded-md focus:outline-none"
+              >
+                <option value="">Choose Service</option>
                 <option>HV, EV and (T&amp;D)</option>
                 <option>PV ENERGY</option>
                 <option>ENERGY AUDIT</option>
@@ -179,16 +232,23 @@ const ContactContent = () => {
             <div className="flex flex-col md:col-span-2">
               <label className="text-sm font-semibold mb-1">Message</label>
               <textarea
+                name="message"
                 placeholder="Text Here..."
                 rows="6"
+                value={form.message}
+                onChange={handleChange}
                 className="border border-gray-300 p-3 rounded-md focus:outline-none"
               ></textarea>
             </div>
+
+            {/* UPDATED BUTTON ONLY */}
             <button
               type="submit"
-              className="bg-green-600 hover:bg-[#001f3f] text-white py-3 px-6 rounded-full w-fit transition md:col-span-2"
+              className="relative group overflow-hidden bg-green-600 text-white py-3 px-6 rounded-full w-fit transition-all duration-[1000ms] md:col-span-2"
             >
-              Send Us Mail
+              <span className="absolute top-0 left-0 w-full h-1/2 bg-[#001f3f] transform scale-y-0 origin-bottom transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+              <span className="absolute bottom-0 left-0 w-full h-1/2 bg-[#001f3f] transform scale-y-0 origin-top transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+              <span className="relative z-10">Send Us Mail</span>
             </button>
           </form>
         </div>

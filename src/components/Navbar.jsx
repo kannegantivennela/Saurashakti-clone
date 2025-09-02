@@ -40,8 +40,6 @@ const Navbar = () => {
       }`}
     >
       <div className="flex items-stretch">
-
-        
         <div className="flex flex-col justify-center items-center px-4 bg-white z-10">
           <Link to="/">
             <img
@@ -52,12 +50,9 @@ const Navbar = () => {
           </Link>
         </div>
 
-        
         <div className="w-[1px] bg-white my-3" />
 
-        
         <div className="flex-1 w-full flex flex-col">
-          
           <div
             className={`text-sm flex justify-between items-center px-6 py-2 ${
               isHeroPage ? 'bg-transparent text-white' : 'bg-[#001f3f] text-white'
@@ -77,7 +72,7 @@ const Navbar = () => {
                 <a href="#" className="hover:text-gray-300"><FaSearch /></a>
               </span>
             </div>
-            
+
             <button
               className="md:hidden text-white text-xl"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -86,16 +81,13 @@ const Navbar = () => {
             </button>
           </div>
 
-          
           <div className={`w-full h-[1px] ${isHeroPage ? 'bg-white/60' : 'bg-gray-300'}`} />
 
-          
           <div
             className={`flex justify-between items-center px-6 py-3 ${
               isHeroPage ? 'bg-transparent text-white' : 'bg-white text-black'
             }`}
           >
-            
             <ul className="hidden md:flex items-center gap-6 font-medium text-sm">
               <li>
                 <NavLink to="/" className={({ isActive }) =>
@@ -208,20 +200,23 @@ const Navbar = () => {
                   <div className="font-bold">+91 8008404021</div>
                 </div>
               </div>
+
+              {/* UPDATED: Green base with two-layer hover overlay */}
               <button
                 onClick={() => {
                   window.location.href = '/contact#contact';
                 }}
-                className="bg-[#002E5B] text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-green-500 transition-colors duration-200"
+                className="relative group overflow-hidden bg-green-500 text-white text-xs font-semibold px-4 py-2 rounded-full transition-all duration-[1000ms]"
               >
-                REQUEST AN AUDIT
+                <span className="absolute top-0 left-0 w-full h-1/2 bg-[#001f3f] transform scale-y-0 origin-bottom transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+                <span className="absolute bottom-0 left-0 w-full h-1/2 bg-[#001f3f] transform scale-y-0 origin-top transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+                <span className="relative z-10">REQUEST AN AUDIT</span>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      
       <div className="w-full h-[1px] bg-white" />
 
       {/* === Mobile Menu === */}

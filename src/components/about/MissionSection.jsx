@@ -53,12 +53,14 @@ const MissionSection = () => {
           We are paving the way to a world where green energy is a given. To everyone, at any time and everywhere.
         </p>
 
-        {/* Button */}
+        {/* UPDATED BUTTON ONLY */}
         <NavLink
           to="/services"
-          className="bg-[#00215B] text-white px-6 py-2 rounded-full hover:bg-[#77BC1F] transition-colors font-medium inline-block text-center"
+          className="relative group overflow-hidden bg-[#00215B] text-white px-6 py-2 rounded-full transition-all duration-[1000ms] font-medium inline-block text-center"
         >
-          Know More
+          <span className="absolute top-0 left-0 w-full h-1/2 bg-[#77BC1F] transform scale-y-0 origin-bottom transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+          <span className="absolute bottom-0 left-0 w-full h-1/2 bg-[#77BC1F] transform scale-y-0 origin-top transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+          <span className="relative z-10">Know More</span>
         </NavLink>
       </div>
     </div>

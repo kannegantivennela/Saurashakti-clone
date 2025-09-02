@@ -1,31 +1,33 @@
 import React, { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
-import { GiElectric } from 'react-icons/gi';
-import { FaSolarPanel } from 'react-icons/fa';
-import { MdEnergySavingsLeaf } from 'react-icons/md';
 
 import hvImg from '../../assets/images/hv-bg.jpg';
 import pvImg from '../../assets/images/pv-bg.jpg';
 import auditImg from '../../assets/images/audit-bg.jpg';
 
+// Imported replacement icon images
+import iconHv from '../../assets/images/iconhv.jpg';
+import iconPv from '../../assets/images/iconpv.jpg';
+import iconEnergy from '../../assets/images/iconenergy.jpg';
+
 const services = [
   {
     img: hvImg,
-    icon: <GiElectric />,
+    icon: iconHv,
     title: 'HV, EHV and (T&D)',
     desc: 'Reliable HV and transmission solutions for efficient power delivery across projects of all scales.',
     link: '/services/hv',
   },
   {
     img: pvImg,
-    icon: <FaSolarPanel />,
+    icon: iconPv,
     title: 'PV Energy',
     desc: 'By generating your own electricity from solar energy, you can lower your bills and reduce environmental impact.',
     link: '/services/pvenergy',
   },
   {
     img: auditImg,
-    icon: <MdEnergySavingsLeaf />,
+    icon: iconEnergy,
     title: 'Energy Audit',
     desc: 'A systematic evaluation of energy use to identify inefficiencies, reduce costs, and improve sustainability.',
     link: '/services/energyaudit',
@@ -39,18 +41,16 @@ const WhatWeOffer = () => {
     const diamond = diamondRef.current;
     if (!diamond) return;
 
-    
     const lineEl = diamond.parentElement;
     if (!lineEl) return;
 
-    
     diamond.style.left = '0px';
 
     let direction = 1;
     let offset = 0;
-    
+
     const maxOffset = Math.max(0, lineEl.clientWidth - diamond.clientWidth);
-    const step = 1.8; 
+    const step = 1.8;
 
     let rafId = null;
     const animate = () => {
@@ -63,7 +63,6 @@ const WhatWeOffer = () => {
         direction = 1;
       }
 
-
       diamond.style.left = `${offset}px`;
 
       rafId = requestAnimationFrame(animate);
@@ -71,9 +70,8 @@ const WhatWeOffer = () => {
 
     rafId = requestAnimationFrame(animate);
 
-    
     const handleResize = () => {
-    
+      // preserved existing behavior
     };
     window.addEventListener('resize', handleResize);
 
@@ -86,7 +84,7 @@ const WhatWeOffer = () => {
   return (
     <section className="bg-[#f8fbfd] py-20 px-4 md:px-10">
       <div className="max-w-7xl mx-auto">
-        {/* Green Line with Diamond*/}
+        {/* Green Line with Diamond */}
         <div className="relative flex items-center gap-4 mb-6">
           <div className="relative w-[80px] h-[2px] bg-green-600">
             <div
@@ -123,13 +121,18 @@ const WhatWeOffer = () => {
               <img
                 src={service.img}
                 alt={service.title}
-                className="w-full h-56 object-cover"  
+                className="w-full h-56 object-cover rounded-xl"
               />
 
               {/* Icon */}
               <div className="flex justify-center -mt-6 z-10 relative">
-                <div className="w-12 h-12 bg-white group-hover:bg-green-600 shadow-md rounded-full flex items-center justify-center text-xl transition-all duration-300 text-green-600 group-hover:text-white">
-                  {service.icon}
+                <div className="w-12 h-12 bg-white shadow-md rounded-full overflow-hidden flex items-center justify-center text-xl transition-all duration-300">
+                  {/* Increased size; no background or icon color change on hover */}
+                  <img
+                    src={service.icon}
+                    alt={`${service.title} icon`}
+                    className="w-9 h-9 object-contain"
+                  />
                 </div>
               </div>
 

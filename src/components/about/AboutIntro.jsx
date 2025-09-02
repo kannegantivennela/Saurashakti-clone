@@ -16,19 +16,17 @@ const AboutIntro = () => {
       const rect = imageSectionRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
-      
       const ratio = 1 - Math.min(Math.max(rect.top / windowHeight, 0), 1);
       setScrollRatio(ratio);
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); 
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  
   useEffect(() => {
-    const maxOffset = 40 - 12; 
+    const maxOffset = 40 - 12;
     const interval = setInterval(() => {
       setOffset((prev) => {
         let next = prev + direction * 1;
@@ -46,9 +44,8 @@ const AboutIntro = () => {
     return () => clearInterval(interval);
   }, [direction]);
 
-  
-  const leftWidth = 65 - scrollRatio * 30;  
-  const rightWidth = 35 + scrollRatio * 30; 
+  const leftWidth = 65 - scrollRatio * 30;
+  const rightWidth = 35 + scrollRatio * 30;
 
   return (
     <div className="px-6 md:px-24 py-16 bg-white">
@@ -90,11 +87,15 @@ const AboutIntro = () => {
             <strong> government bodies</strong> — helping them meet their energy needs with precision,
             reliability, and sustainability.
           </p>
+
+          {/* UPDATED BUTTON ONLY */}
           <NavLink
             to="/contact"
-            className="bg-[#00215B] hover:bg-[#77BC1F] text-white font-semibold px-6 py-2 rounded-full transition duration-300 inline-block"
+            className="relative group overflow-hidden bg-[#00215B] text-white font-semibold px-6 py-2 rounded-full transition-all duration-[1000ms] inline-block"
           >
-            Request an Audit
+            <span className="absolute top-0 left-0 w-full h-1/2 bg-[#77BC1F] transform scale-y-0 origin-bottom transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+            <span className="absolute bottom-0 left-0 w-full h-1/2 bg-[#77BC1F] transform scale-y-0 origin-top transition-transform duration-500 ease-out group-hover:scale-y-100 z-0" />
+            <span className="relative z-10">Request an Audit</span>
           </NavLink>
         </div>
       </div>
